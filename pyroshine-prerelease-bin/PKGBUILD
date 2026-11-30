@@ -22,7 +22,9 @@ license=('BSD-2-Clause')
 # Release binaries are already stripped; the bundled PyroWave library is pinned.
 options=('!strip' '!debug')
 depends=('glibc>=2.39' 'libgcc' 'libstdc++' 'hicolor-icon-theme' 'libdrm' 'libevdev' 'libffi'
-         'libxkbcommon' 'mesa' 'opus' 'vulkan-icd-loader' 'wayland' 'xorg-xwayland')
+         'libxkbcommon' 'mesa' 'opus' 'vulkan-icd-loader' 'wayland' 'xorg-xwayland'
+         # Every Game Mode application runs in a bubblewrap sandbox (from 0.18.10).
+         'bubblewrap')
 optdepends=('vulkan-driver: hardware Vulkan for PyroWave encoding'
             'xdg-desktop-portal: open the web interface from the tray with focus'
             'xdg-utils: open the web interface without a desktop portal')

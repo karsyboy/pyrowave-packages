@@ -1,9 +1,13 @@
 # pacman hooks already reload udev rules and apply sysusers.d (the pyroshine
-# group); this loads the virtual input modules and applies the new device
-# permissions without a reboot.
+# group); this loads the virtual input modules (and cuse for the sandbox's
+# uinput proxy) and applies the new device permissions without a reboot.
 _load_input() {
   modprobe uinput 2>/dev/null || true
   modprobe uhid 2>/dev/null || true
+  # The uinput proxy of the application sandbox (Steam Input in the stream).
+  modprobe cuse 2>/dev/null || true
+  # The uinput proxy of the application sandbox (Steam Input in the stream).
+  modprobe cuse 2>/dev/null || true
   udevadm trigger --subsystem-match=misc --subsystem-match=hidraw 2>/dev/null || true
 }
 
