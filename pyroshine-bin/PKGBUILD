@@ -16,11 +16,12 @@ license=('BSD-2-Clause')
 options=('!strip' '!debug')
 depends=('glibc>=2.39' 'libgcc' 'libstdc++' 'hicolor-icon-theme' 'libdrm' 'libevdev' 'libffi'
          'libxkbcommon' 'mesa' 'opus' 'vulkan-icd-loader' 'wayland' 'xorg-xwayland'
-         # Every Game Mode application runs in a bubblewrap sandbox (from 0.18.10).
+         # Every Game Mode application runs in a bubblewrap sandbox (from 0.20.0).
          'bubblewrap')
 optdepends=('vulkan-driver: hardware Vulkan for PyroWave encoding'
             'xdg-desktop-portal: open the web interface from the tray with focus'
-            'xdg-utils: open the web interface without a desktop portal')
+            'xdg-utils: open the web interface without a desktop portal'
+            'gamescope: run games at the client resolution with pyroshine-gamescope')
 # From 0.18 the server package includes the tray and the web interface; the
 # GTK/WebKitGTK desktop app (pyroshine-ui-bin) is gone.
 provides=("pyroshine=${pkgver}" "pyroshine-ui=${pkgver}")
