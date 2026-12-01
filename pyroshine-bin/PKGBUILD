@@ -6,8 +6,8 @@
 # new releases.
 
 pkgname=pyroshine-bin
-pkgver=0.18.9
-pkgrel=2
+pkgver=0.20.0
+pkgrel=1
 pkgdesc='Pyroshine game-streaming host for Moonlight clients, with native PyroWave support, web management and desktop tray'
 arch=('x86_64')
 url='https://github.com/karsyboy/pyroshine'
@@ -32,7 +32,7 @@ _release="${url}/releases/download/v${pkgver}"
 # Renamed so the downloaded nfpm package is not mistaken for makepkg output.
 source=("pyroshine-${pkgver}-nfpm.tar.zst::${_release}/pyroshine-${pkgver}-1-x86_64.pkg.tar.zst")
 noextract=("pyroshine-${pkgver}-nfpm.tar.zst")
-sha256sums=('0d50e46e83713d7304486edfa21c84cb68b96373eb052c3e5f8caa4ccc363404')
+sha256sums=('f34b74c17d3b9ddeab44a8de7f03dfebaf701b545e8c49c8a1902ef1cfc8995e')
 
 package() {
   # nfpm's .PKGINFO/.MTREE/.INSTALL are replaced by this PKGBUILD's metadata.
