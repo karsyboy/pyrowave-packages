@@ -14,7 +14,7 @@ url='https://github.com/karsyboy/pyroshine'
 license=('BSD-2-Clause')
 # Release binaries are already stripped; the bundled PyroWave library is pinned.
 options=('!strip' '!debug')
-depends=('glibc>=2.39' 'libgcc' 'libstdc++' 'hicolor-icon-theme' 'libdrm' 'libevdev' 'libffi'
+depends=('glibc>=2.39' 'libgcc' 'libstdc++' 'hicolor-icon-theme' 'libdrm' 'libffi'
          'libxkbcommon' 'mesa' 'opus' 'vulkan-icd-loader' 'wayland' 'xorg-xwayland'
          # Every Game Mode application runs in a bubblewrap sandbox (from 0.20.0).
          'bubblewrap')
