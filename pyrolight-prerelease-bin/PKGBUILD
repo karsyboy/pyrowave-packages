@@ -18,7 +18,7 @@ url='https://github.com/karsyboy/pyrolight'
 license=('GPL-3.0-or-later')
 depends=('glibc>=2.35' 'libgcc' 'libstdc++' 'libglvnd' 'libdrm' 'libx11' 'libxcb' 'libxext'
          'libxfixes' 'libxi' 'libxcursor' 'libxrandr' 'libxss' 'libxtst' 'libice'
-         'libsm' 'fontconfig' 'freetype2' 'harfbuzz' 'zlib' 'e2fsprogs'
+         'libsm' 'expat' 'fontconfig' 'freetype2' 'harfbuzz' 'zlib' 'e2fsprogs'
          'libgpg-error' 'wayland' 'systemd-libs' 'alsa-lib' 'libva' 'bash'
          'hicolor-icon-theme')
 optdepends=('vulkan-driver: PyroWave decoding and Vulkan rendering'

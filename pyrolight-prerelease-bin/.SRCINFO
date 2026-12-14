@@ -21,6 +21,7 @@ pkgbase = pyrolight-prerelease-bin
 	depends = libxtst
 	depends = libice
 	depends = libsm
+	depends = expat
 	depends = fontconfig
 	depends = freetype2
 	depends = harfbuzz
