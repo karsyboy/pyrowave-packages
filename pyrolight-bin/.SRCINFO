@@ -1,6 +1,6 @@
 pkgbase = pyrolight-bin
 	pkgdesc = Moonlight game-streaming client fork with PyroWave support, for Pyroshine and other compatible hosts
-	pkgver = 6.2.14
+	pkgver = 6.2.15
 	pkgrel = 1
 	url = https://github.com/karsyboy/pyrolight
 	arch = x86_64
@@ -37,13 +37,13 @@ pkgbase = pyrolight-bin
 	optdepends = vulkan-driver: PyroWave decoding and Vulkan rendering
 	optdepends = libpulse: PulseAudio/PipeWire audio output
 	optdepends = libdecor: window decorations on Wayland compositors without server-side decorations
-	provides = pyrolight=6.2.14
+	provides = pyrolight=6.2.15
 	conflicts = pyrolight
 	conflicts = moonlight-qt
-	noextract = pyrolight-6.2.14-nfpm.tar.zst
+	noextract = pyrolight-6.2.15-nfpm.tar.zst
 	options = !strip
 	options = !debug
-	source = pyrolight-6.2.14-nfpm.tar.zst::https://github.com/karsyboy/pyrolight/releases/download/v6.2.14/pyrolight-6.2.14-1-x86_64.pkg.tar.zst
-	sha256sums = d99e95fa57ec16710e58aa722d0ef41f025158d3a0fcd3eca1f21d15b8ea52c4
+	source = pyrolight-6.2.15-nfpm.tar.zst::https://github.com/karsyboy/pyrolight/releases/download/v6.2.15/pyrolight-6.2.15-1-x86_64.pkg.tar.zst
+	sha256sums = eef68cd0c1fc7f6499ddaa01f6fb726558a214c7b0367cb8d8deddf46211e354
 
 pkgname = pyrolight-bin
