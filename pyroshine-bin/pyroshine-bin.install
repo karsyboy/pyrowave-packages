@@ -9,6 +9,21 @@ _load_input() {
   udevadm trigger --subsystem-match=misc --subsystem-match=hidraw 2>/dev/null || true
 }
 
+# From 0.25.0-prerelease.2 the service starts at boot without a login (multi-user.target
+# instead of default.target). Move instances an older package enabled; disabled ones stay so.
+_move_boot_target() {
+  local link unit
+  for link in /etc/systemd/system/default.target.wants/pyroshine@*.service; do
+    [ -L "$link" ] || continue
+    unit=${link##*/}
+    if ! systemctl --no-reload reenable "$unit" >/dev/null 2>&1; then
+      mkdir -p /etc/systemd/system/multi-user.target.wants
+      mv -f "$link" /etc/systemd/system/multi-user.target.wants/ || true
+    fi
+    [ -L "$link" ] || echo "==> $unit now starts at boot without a login."
+  done
+}
+
 post_install() {
   _load_input
   cat <<'MSG'
@@ -26,9 +41,8 @@ post_upgrade() {
   _load_input
   echo '==> Restart the service to use the new binaries: sudo systemctl restart "pyroshine@$USER"'
   if [ "$(vercmp "$2" 0.25.0prerelease.2)" -lt 0 ]; then
-    echo "==> The service now starts at boot without a login. Move an enabled service to its new"
-    echo '    boot target once: sudo systemctl reenable "pyroshine@$USER"'
-    echo "    Leave disabled services disabled; lingering can be turned off (loginctl disable-linger)."
+    _move_boot_target
+    echo "==> Pyroshine no longer needs a login or lingering (loginctl disable-linger turns it off)."
   fi
   if [ "$(vercmp "$2" 0.18.0prerelease-0)" -lt 0 ]; then
     echo "==> Management moved to the browser: run 'pyroshine web setup' once, then open"
