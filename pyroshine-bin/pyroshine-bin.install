@@ -6,8 +6,6 @@ _load_input() {
   modprobe uhid 2>/dev/null || true
   # The uinput proxy of the application sandbox (Steam Input in the stream).
   modprobe cuse 2>/dev/null || true
-  # The uinput proxy of the application sandbox (Steam Input in the stream).
-  modprobe cuse 2>/dev/null || true
   udevadm trigger --subsystem-match=misc --subsystem-match=hidraw 2>/dev/null || true
 }
 
@@ -17,7 +15,7 @@ post_install() {
 ==> Start Pyroshine for your streaming user:
       sudo systemctl enable --now "pyroshine@$USER"
       pyroshine healthcheck
-    Optional, for headless hosts:  sudo loginctl enable-linger "$USER"
+    It runs without a login; lingering is not needed.
     Web interface: run 'pyroshine web setup' once, then open Pyroshine from the
     application menu (or http://127.0.0.1:47990/). In a desktop session the
     tray icon appears on its own.
@@ -27,6 +25,11 @@ MSG
 post_upgrade() {
   _load_input
   echo '==> Restart the service to use the new binaries: sudo systemctl restart "pyroshine@$USER"'
+  if [ "$(vercmp "$2" 0.25.0prerelease.2)" -lt 0 ]; then
+    echo "==> The service now starts at boot without a login. Move an enabled service to its new"
+    echo '    boot target once: sudo systemctl reenable "pyroshine@$USER"'
+    echo "    Leave disabled services disabled; lingering can be turned off (loginctl disable-linger)."
+  fi
   if [ "$(vercmp "$2" 0.18.0prerelease-0)" -lt 0 ]; then
     echo "==> Management moved to the browser: run 'pyroshine web setup' once, then open"
     echo "    Pyroshine from the application menu. The server now shows the tray itself."

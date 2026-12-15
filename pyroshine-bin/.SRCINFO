@@ -19,6 +19,7 @@ pkgbase = pyroshine-bin
 	depends = wayland
 	depends = xorg-xwayland
 	depends = bubblewrap
+	depends = dbus
 	optdepends = vulkan-driver: hardware Vulkan for PyroWave encoding
 	optdepends = xdg-desktop-portal: open the web interface from the tray with focus
 	optdepends = xdg-utils: open the web interface without a desktop portal
