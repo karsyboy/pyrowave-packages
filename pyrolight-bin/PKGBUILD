@@ -7,7 +7,7 @@
 # scripts/sync.sh sets pkgver and checksums for new releases.
 
 pkgname=pyrolight-bin
-pkgver=6.2.15
+pkgver=6.3.0
 pkgrel=1
 pkgdesc='Moonlight game-streaming client fork with PyroWave support, for Pyroshine and other compatible hosts'
 arch=('x86_64')
@@ -29,7 +29,7 @@ options=('!strip' '!debug')
 # Renamed so the downloaded nfpm package is not mistaken for makepkg output.
 source=("pyrolight-${pkgver}-nfpm.tar.zst::${url}/releases/download/v${pkgver}/pyrolight-${pkgver}-1-x86_64.pkg.tar.zst")
 noextract=("pyrolight-${pkgver}-nfpm.tar.zst")
-sha256sums=('eef68cd0c1fc7f6499ddaa01f6fb726558a214c7b0367cb8d8deddf46211e354')
+sha256sums=('db814a31b1767753f68ec1c0a868d588d6fc88ca97f6d1dddcec0c951c5e3b16')
 
 package() {
   # nfpm's .PKGINFO/.MTREE are replaced by this PKGBUILD's metadata.
