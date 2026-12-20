@@ -9,8 +9,8 @@
 # which pacman orders before 6.2.8.
 
 pkgname=pyrolight-prerelease-bin
-_tag=v6.4.0-prerelease.3
-pkgver=6.4.0prerelease.3
+_tag=v6.4.0-prerelease.4
+pkgver=6.4.0prerelease.4
 pkgrel=1
 pkgdesc='Moonlight game-streaming client fork with PyroWave support, for Pyroshine and other compatible hosts (prerelease builds)'
 arch=('x86_64')
@@ -32,7 +32,7 @@ options=('!strip' '!debug')
 # Renamed so the downloaded nfpm package is not mistaken for makepkg output.
 source=("pyrolight-${pkgver}-nfpm.tar.zst::${url}/releases/download/${_tag}/pyrolight-${pkgver}-1-x86_64.pkg.tar.zst")
 noextract=("pyrolight-${pkgver}-nfpm.tar.zst")
-sha256sums=('1e8ce11c25f7e2ddd0237fec4e8889d6fee0f1c3f160724b76ae5a5da92de6df')
+sha256sums=('ab30ddb76aa6999c650a61de4454ca9d2b42a89b4d4f2f27f1d7fb6d98a9c92e')
 
 package() {
   # nfpm's .PKGINFO/.MTREE are replaced by this PKGBUILD's metadata.
