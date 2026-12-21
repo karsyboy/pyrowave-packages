@@ -10,7 +10,7 @@
 # also the version in the file name of the project's nfpm Arch package.
 #
 # Usage: scripts/update-pkgbuild.sh <package-dir> <version>
-#   (e.g. pyrolight-bin 6.2.4, pyroshine-prerelease-bin 0.18.0-prerelease.1)
+#   (e.g. nightjar-bin 8.0.0, pyroshine-prerelease-bin 0.18.0-prerelease.1)
 
 set -euo pipefail
 

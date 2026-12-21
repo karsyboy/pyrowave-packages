@@ -104,7 +104,8 @@ latest_release()
 
 db="$WORK/db/$REPO_NAME.db.tar.zst"
 files_db="$WORK/db/$REPO_NAME.files.tar.zst"
-db_filenames() { bsdtar -xOf "$db" '*/desc' | awk '/^%FILENAME%$/ { getline; print }'; }
+# An empty database (every package retired) has no entries to list.
+db_filenames() { { bsdtar -xOf "$db" '*/desc' 2>/dev/null || true; } | awk '/^%FILENAME%$/ { getline; print }'; }
 
 store_init
 listed=
@@ -127,7 +128,16 @@ for pkgbuild in "$ROOT"/*/PKGBUILD; do
   channel=stable
   case $name in *-prerelease-bin) channel=prerelease ;; esac
   latest=$(latest_release "$project" "$channel")
-  [ -n "$latest" ] || { echo "$name: no release of $project on the $channel channel" >&2; status=1; continue; }
+  if [ -z "$latest" ]; then
+    # A PKGBUILD prepared before its project's first release waits for it.
+    if grep -qxF "sha256sums=('SKIP')" "$pkgbuild"; then
+      echo "==> $name: waiting for $project's first release on the $channel channel"
+    else
+      echo "$name: no release of $project on the $channel channel" >&2
+      status=1
+    fi
+    continue
+  fi
 
   order=$(vercmp "$(pkgver_of "$latest")" "$current")
   # A PKGBUILD can be prepared for a release that is not out yet.
@@ -170,16 +180,31 @@ for pkgbuild in "$ROOT"/*/PKGBUILD; do
   done
 done
 
-if [ ${#new[@]} -eq 0 ]; then
+# Packages the database lists whose directory is gone are retired: removed from
+# the database, and their files with it below.
+retired=()
+if [ -f "$db" ]; then
+  while read -r listed_name; do
+    [ -d "$ROOT/$listed_name" ] || retired+=("$listed_name")
+  done < <({ bsdtar -xOf "$db" '*/desc' 2>/dev/null || true; } | awk '/^%NAME%$/ { getline; print }' | sort -u)
+fi
+
+if [ ${#new[@]} -eq 0 ] && [ ${#retired[@]} -eq 0 ]; then
   echo "==> [$REPO_NAME] is up to date"
   exit "$status"
 fi
 
 # --- Database ---------------------------------------------------------------
 
-cp "${new[@]}" "$WORK/db/"
-for file in "${new[@]}"; do cp "$file.sig" "$WORK/db/"; done
-(cd "$WORK/db" && repo-add --sign --key "$GPGKEY" "$db" "${new[@]##*/}")
+if [ ${#retired[@]} -gt 0 ]; then
+  echo "==> Retiring ${retired[*]}"
+  (cd "$WORK/db" && repo-remove --sign --key "$GPGKEY" "$db" "${retired[@]}")
+fi
+if [ ${#new[@]} -gt 0 ]; then
+  cp "${new[@]}" "$WORK/db/"
+  for file in "${new[@]}"; do cp "$file.sig" "$WORK/db/"; done
+  (cd "$WORK/db" && repo-add --sign --key "$GPGKEY" "$db" "${new[@]##*/}")
+fi
 
 # pacman requests <repo>.db and <repo>.files; release assets cannot be symlinks.
 for base in "$REPO_NAME.db" "$REPO_NAME.files"; do
@@ -191,9 +216,10 @@ done
 # Packages before the database, so a client never sees an entry whose file is missing.
 packages=()
 for file in "${new[@]}"; do packages+=("$WORK/db/${file##*/}" "$WORK/db/${file##*/}.sig"); done
-store_put "${packages[@]}"
+[ ${#packages[@]} -eq 0 ] || store_put "${packages[@]}"
 store_put "$WORK/db/$REPO_NAME".{db,files}{,.sig} "$db" "$db.sig" "$files_db" "$files_db.sig"
-echo "==> Published ${new[*]##*/}"
+[ ${#new[@]} -eq 0 ] || echo "==> Published ${new[*]##*/}"
+[ ${#retired[@]} -eq 0 ] || echo "==> Retired ${retired[*]}"
 
 # --- Remove package files the database no longer lists ----------------------
 
