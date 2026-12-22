@@ -54,6 +54,14 @@ Prerelease versions drop the `-` from the tag (`0.18.0prerelease.1` for
 To go back to stable releases, install `pyroshine-bin` again; while the prerelease is newer than the newest stable release, that
 installs an older version.
 
+The five prerelease versions before the newest one stay downloadable. To roll
+back to one, install it by its version; the next `sudo pacman -Syu` moves on to
+the newest again:
+
+```sh
+sudo pacman -U https://github.com/karsyboy/pyrowave-packages/releases/download/x86_64/pyroshine-prerelease-bin-0.26.0prerelease.7-1-x86_64.pkg.tar.zst
+```
+
 `sudo pacman -Syu` upgrades them with the rest of the system. After a Pyroshine
 upgrade, restart the service: `sudo systemctl restart "pyroshine@$USER"`.
 
@@ -68,7 +76,7 @@ section from `/etc/pacman.conf`, and run
 ## How it works
 
 The [Publish workflow](.github/workflows/publish.yml) runs when Pyroshine's
-release workflow starts it after publishing a stable release, every six hours
+release workflow starts it after publishing a release, every six hours
 (which picks up Nightjar releases of the fork), when started by hand, and on
 pushes that change a package. It runs
 [scripts/sync.sh](scripts/sync.sh) in an Arch container, which:
@@ -84,7 +92,8 @@ pushes that change a package. It runs
 3. Adds them to the signed `pyrowave` database and uploads packages, then the
    database, to the `x86_64` release of this repository.
 4. Removes packages whose directory is gone from the database (retired
-   packages), then deletes package files the database no longer lists.
+   packages), then deletes package files the database no longer lists, except
+   the last five versions of the `-prerelease-bin` packages.
 
 The workflow then commits the updated PKGBUILDs. A published package file is
 never replaced, because pacman caches packages by file name.
