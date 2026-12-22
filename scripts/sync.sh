@@ -2,7 +2,8 @@
 # Bring the pacman repository up to date: move every package directory to its
 # project's newest GitHub release on the package's channel, build and sign the
 # packages that are not published yet, add them to the signed database,
-# publish, and remove package files the database no longer lists.
+# publish, and remove package files the database no longer lists. The previous
+# files of the -prerelease-bin packages stay for a while, for rollbacks.
 #
 # Channels: <name>-prerelease-bin directories follow the newest release
 # including prereleases (tags vX.Y.Z-prerelease[.N]), so they also move on to
@@ -21,6 +22,8 @@
 #   STORE              "github" (default) publishes to the GITHUB_REPOSITORY release
 #                      tagged RELEASE_TAG (default: x86_64) with gh; a directory path
 #                      publishes there instead, for local tests.
+#   KEEP_PREVIOUS      Older versions of each -prerelease-bin package whose files stay
+#                      downloadable (default: 5).
 #   GH_TOKEN           Token for gh and the GitHub API (optional for a directory store).
 #
 # Runs as a non-root user (makepkg refuses root). Needs base-devel,
@@ -40,6 +43,7 @@ export GPGKEY
 REPO_NAME=${REPO_NAME:-pyrowave}
 STORE=${STORE:-github}
 RELEASE_TAG=${RELEASE_TAG:-x86_64}
+KEEP_PREVIOUS=${KEEP_PREVIOUS:-5}
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 
 WORK=$(mktemp -d)
@@ -224,12 +228,25 @@ store_put "$WORK/db/$REPO_NAME".{db,files}{,.sig} "$db" "$db.sig" "$files_db" "$
 # --- Remove package files the database no longer lists ----------------------
 
 listed=$(db_filenames)
+assets=$(store_list)
+# The newest unlisted files of each prerelease package, for `pacman -U <url>`.
+previous=$(
+  for dir in "$ROOT"/*-prerelease-bin/; do
+    name=$(basename "$dir")
+    # <name>-<pkgver>-<pkgrel>-<arch>.pkg.tar.zst; none of the last three holds a '-'.
+    while read -r asset; do
+      [ "${asset%-*-*-*}" = "$name" ] || continue
+      grep -qxF "$asset" <<<"$listed" || printf '%s\n' "$asset"
+    done < <(grep '\.pkg\.tar\.[a-z0-9]*$' <<<"$assets") | pacsort --files --reverse | awk -v keep="$KEEP_PREVIOUS" 'NR <= keep'
+  done
+)
 while read -r asset; do
   case $asset in
     *.pkg.tar.*)
-      grep -qxF "${asset%.sig}" <<<"$listed" || { echo "==> Removing $asset"; store_delete "$asset"; }
+      grep -qxF "${asset%.sig}" <<<"$listed"$'\n'"$previous" ||
+        { echo "==> Removing $asset"; store_delete "$asset"; }
       ;;
   esac
-done < <(store_list)
+done <<<"$assets"
 
 exit "$status"
