@@ -6,7 +6,6 @@ Arch-based x86_64 systems. It provides:
 | Package | Contents |
 | --- | --- |
 | `pyroshine-bin` | [Pyroshine](https://github.com/karsyboy/pyroshine) streaming host: server, systemd service, udev rules, PyroWave library, web management interface and desktop tray (from 0.18 it replaces `pyroshine-ui-bin`) |
-| `nightjar-bin` | [Nightjar](https://github.com/RamazanKara/nightjar) streaming client with PyroWave decoding, built by the [karsyboy/nightjar](https://github.com/karsyboy/nightjar) fork; it replaces the archived `pyrolight-bin` |
 | `pyroshine-prerelease-bin` | `pyroshine-bin` on the prerelease channel |
 
 Each package repackages the Arch package attached to the project's GitHub
@@ -35,10 +34,10 @@ The key fingerprint is `A8054CC188EAE0293E3EA5B509DC88C65239130E`
 # Streaming host (web interface and desktop tray included)
 sudo pacman -Syu pyroshine-bin
 sudo systemctl enable --now "pyroshine@$USER"
-
-# Streaming client
-sudo pacman -Syu nightjar-bin
 ```
+
+To watch the streams, use the [Nightjar](https://github.com/RamazanKara/Rubylight)
+client, which this repository does not package.
 
 ### Prerelease builds
 
@@ -65,9 +64,8 @@ sudo pacman -U https://github.com/karsyboy/pyrowave-packages/releases/download/x
 `sudo pacman -Syu` upgrades them with the rest of the system. After a Pyroshine
 upgrade, restart the service: `sudo systemctl restart "pyroshine@$USER"`.
 
-`nightjar-bin` replaces the archived `pyrolight-bin` and `pyrolight-prerelease-bin`
-on the next `sudo pacman -Syu`. Nightjar keeps its own settings and client
-identity, so pair it with each host once.
+The `pyrolight-bin` and `pyrolight-prerelease-bin` packages are archived and no
+longer in this repository; an installed one gets no more updates.
 
 To remove the repository, uninstall its packages, delete the `[pyrowave]`
 section from `/etc/pacman.conf`, and run
@@ -76,9 +74,8 @@ section from `/etc/pacman.conf`, and run
 ## How it works
 
 The [Publish workflow](.github/workflows/publish.yml) runs when Pyroshine's
-release workflow starts it after publishing a release, every six hours
-(which picks up Nightjar releases of the fork), when started by hand, and on
-pushes that change a package. It runs
+release workflow starts it after publishing a release, when started by hand,
+and on pushes that change a package. It runs
 [scripts/sync.sh](scripts/sync.sh) in an Arch container, which:
 
 1. Finds each package's newest release: stable releases (tags `vX.Y.Z`) for
@@ -104,7 +101,7 @@ never replaced, because pacman caches packages by file name.
 | --- | --- |
 | Publish by hand | Run the **Publish** workflow from the Actions tab |
 | Fix a PKGBUILD | Edit it, bump `pkgrel`, run `makepkg --printsrcinfo > .SRCINFO` and push; make the same fix in the project's other channel |
-| Change dependencies | Keep `depends` of both Pyroshine channels in sync with the `archlinux` overrides in Pyroshine's `nfpm.yaml`, and `nightjar-bin`'s with the Nightjar `.deb`'s Depends and Recommends |
+| Change dependencies | Keep `depends` of both Pyroshine channels in sync with the `archlinux` overrides in Pyroshine's `nfpm.yaml` |
 | Retire a package | Delete its directory; the next Publish removes it from the database and deletes its files |
 | Test locally | `GPGKEY=<fingerprint> STORE=/tmp/pyrowave-repo scripts/sync.sh` publishes to a directory instead of GitHub |
 
