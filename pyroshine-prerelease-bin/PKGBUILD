@@ -12,8 +12,8 @@
 # tray; scripts/sync.sh builds it once that release exists.
 
 pkgname=pyroshine-prerelease-bin
-_tag=v0.26.1-prerelease.47
-pkgver=0.26.1prerelease.47
+_tag=v0.26.1-prerelease.48
+pkgver=0.26.1prerelease.48
 pkgrel=1
 pkgdesc='Pyroshine game-streaming host for Moonlight clients, with native PyroWave support, web management and desktop tray (prerelease builds)'
 arch=('x86_64')
@@ -39,7 +39,7 @@ _release="${url}/releases/download/${_tag}"
 # Renamed so the downloaded nfpm package is not mistaken for makepkg output.
 source=("pyroshine-${pkgver}-nfpm.tar.zst::${_release}/pyroshine-${pkgver}-1-x86_64.pkg.tar.zst")
 noextract=("pyroshine-${pkgver}-nfpm.tar.zst")
-sha256sums=('9c84737259254f01343cd17071dca04bba605dfe8c203e288c962961af98d862')
+sha256sums=('6bd07189a357c52cfaa140a51388c271ce66f5ea69704dcb3d0923b1f46b9589')
 
 package() {
   # nfpm's .PKGINFO/.MTREE/.INSTALL are replaced by this PKGBUILD's metadata.
