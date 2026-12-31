@@ -1,6 +1,6 @@
 pkgbase = pyroshine-prerelease-bin
 	pkgdesc = Pyroshine game-streaming host for Moonlight clients, with native PyroWave support, web management and desktop tray (prerelease builds)
-	pkgver = 0.26.1prerelease.66
+	pkgver = 0.26.1prerelease.67
 	pkgrel = 1
 	url = https://github.com/karsyboy/pyroshine
 	install = pyroshine-prerelease-bin.install
@@ -24,16 +24,16 @@ pkgbase = pyroshine-prerelease-bin
 	optdepends = xdg-desktop-portal: open the web interface from the tray with focus
 	optdepends = xdg-utils: open the web interface without a desktop portal
 	optdepends = gamescope: run games at the client resolution with pyroshine-gamescope
-	provides = pyroshine=0.26.1prerelease.66
-	provides = pyroshine-ui=0.26.1prerelease.66
+	provides = pyroshine=0.26.1prerelease.67
+	provides = pyroshine-ui=0.26.1prerelease.67
 	conflicts = pyroshine
 	conflicts = pyroshine-bin
 	conflicts = pyroshine-ui
 	conflicts = pyroshine-ui-bin
-	noextract = pyroshine-0.26.1prerelease.66-nfpm.tar.zst
+	noextract = pyroshine-0.26.1prerelease.67-nfpm.tar.zst
 	options = !strip
 	options = !debug
-	source = pyroshine-0.26.1prerelease.66-nfpm.tar.zst::https://github.com/karsyboy/pyroshine/releases/download/v0.26.1-prerelease.66/pyroshine-0.26.1prerelease.66-1-x86_64.pkg.tar.zst
-	sha256sums = 52279b770b5d3ccf4baf4adb0235825c6c36bcefd890324b3ba55fab6769821a
+	source = pyroshine-0.26.1prerelease.67-nfpm.tar.zst::https://github.com/karsyboy/pyroshine/releases/download/v0.26.1-prerelease.67/pyroshine-0.26.1prerelease.67-1-x86_64.pkg.tar.zst
+	sha256sums = d982d32cbe7e820f0bfb97652ebe727ffaa35634f4651b1d22ce3948da25c81c
 
 pkgname = pyroshine-prerelease-bin
