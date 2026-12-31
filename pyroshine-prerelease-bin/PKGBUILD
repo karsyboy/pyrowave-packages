@@ -23,6 +23,9 @@ license=('BSD-2-Clause')
 options=('!strip' '!debug')
 depends=('glibc>=2.39' 'libgcc' 'libstdc++' 'hicolor-icon-theme' 'libdrm' 'libffi'
          'libxkbcommon' 'mesa' 'opus' 'vulkan-icd-loader' 'wayland' 'xorg-xwayland'
+         # Loaded at runtime, so no tool finds them in the binary: OpenGL (libEGL),
+         # and the focus of X11 windows (libX11, libXRes).
+         'libglvnd' 'libx11' 'libxres'
          # Every Game Mode application runs in a bubblewrap sandbox (from 0.20.0).
          'bubblewrap'
          # The private management bus and the sandbox's own session bus (from 0.25.0-prerelease.2).
